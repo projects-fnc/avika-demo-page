@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avika International | Evolving Global Trade</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070C17',
+              900: '#0B1221',
+              800: '#0F1B33',
+              700: '#162544',
+              600: '#1E3158'
+            },
+            cobalt: {
+              600: '#0056D2',
+              700: '#0044A8',
+              800: '#1E40AF'
+            },
+            accent: {
+              cyan: '#00C4CC',
+              emerald: '#10B981'
+            },
+            slatebg: '#F4F6F9'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Animations & Enterprise Polish */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0B1221;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle Ken Burns animation for Hero fallback image */
+    @keyframes kenBurns {
+      0% { transform: scale(1.0) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-1%, -1%); }
+      100% { transform: scale(1.0) translate(0, 0); }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 28s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Utilities */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphism utility */
+    .glass-dark {
+      background: rgba(11, 18, 33, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Subtle World Map Dot Background */
+    .world-dots-bg {
+      background-image: radial-gradient(rgba(0, 196, 204, 0.22) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1221;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0056D2;
+      border-radius: 4px;
+    }
+
+    /* Mega menu transition */
+    .mega-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+    .group:hover .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Modal transition */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-panel {
+      transform: scale(0.96) translateY(12px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Service Card Hover Zoom */
+    .service-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Pulse indicator */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    .live-dot {
+      animation: livePulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt-600 selection:text-white">
+
+  <!-- ================= TOP UTILITY BAR ================= -->
+  <div class="hidden lg:block bg-navy-950 text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-between">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald live-dot"></span>
+          <span class="text-slate-200 font-medium">Global Network Operational</span>
+          <span class="text-slate-500">|</span>
+          <span class="text-slate-400">295+ Offices • 60+ Ports &amp; Terminals</span>
+        </span>
+      </div>
+      <div class="flex items-center space-x-6">
+        <a href="#insights" class="hover:text-white transition-colors">Trade Advisories</a>
+        <a href="#sustainability" class="hover:text-white transition-colors">ESG Report 2026</a>
+        <a href="#footer" class="hover:text-white transition-colors">Global Directory</a>
+        <span class="flex items-center gap-1.5 text-white font-medium cursor-pointer hover:text-accent-cyan transition-colors">
+          <i class="fa-solid fa-globe text-accent-cyan"></i> EN
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY MAIN NAVIGATION ================= -->
+  <header id="mainHeader" class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cobalt-600 to-accent-cyan flex items-center justify-center shadow-lg shadow-cobalt-600/30 group-hover:scale-105 transition-transform">
+            <!-- Custom Geometric Globe/Anchor/Chevron Emblem -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.8" stroke-opacity="0.85"/>
+              <path d="M3.5 12H20.5" stroke="white" stroke-width="1.5" stroke-opacity="0.6"/>
+              <path d="M12 3C14.5 6 15.5 9 15.5 12C15.5 15 14.5 18 12 21C9.5 18 8.5 15 8.5 12C8.5 9 9.5 6 12 3Z" stroke="white" stroke-width="1.5" stroke-opacity="0.8"/>
+              <path d="M7.5 15.5L12 10L16.5 15.5" stroke="#0B1221" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.5 15.5L12 10L16.5 15.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-white tracking-tight text-lg leading-none">AVIKA</span>
+            <span class="text-[10px] font-semibold tracking-[0.22em] text-accent-cyan uppercase mt-1">INTERNATIONAL</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-200">
+          <!-- Mega Dropdown: What We Do -->
+          <div class="relative group py-6">
+            <button class="flex items-center gap-1.5 hover:text-white transition-colors">
+              <span>What We Do</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+            </button>
+            <div class="mega-menu absolute left-1/2 -translate-x-1/2 top-full w-[680px] bg-white text-navy-900 rounded-2xl shadow-2xl border border-slate-200 p-6 grid grid-cols-2 gap-4">
+              <div class="col-span-2 pb-3 border-b border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">Core Logistics Suite</span>
+                <a href="#solutions" class="text-xs font-semibold text-navy-800 hover:text-cobalt-600">View all solutions →</a>
+              </div>
+              <a href="#solutions" onclick="openServiceModal('contract')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slatebg transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-cobalt-600/10 text-cobalt-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-warehouse"></i></div>
+                <div>
+                  <div class="font-bold text-sm text-navy-900">Contract Logistics</div>
+                  <div class="text-xs text-slate-500 mt-0.5">End-to-end warehousing &amp; optimization</div>
+                </div>
+              </a>
+              <a href="#solutions" onclick="openServiceModal('freight')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slatebg transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-cobalt-600/10 text-cobalt-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-plane-departure"></i></div>
+                <div>
+                  <div class="font-bold text-sm text-navy-900">Freight Forwarding</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Ocean, air &amp; overland connectivity</div>
+                </div>
+              </a>
+              <a href="#solutions" onclick="openServiceModal('zones')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slatebg transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-cobalt-600/10 text-cobalt-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-industry"></i></div>
+                <div>
+                  <div class="font-bold text-sm text-navy-900">Economic Zones</div>
+                  <div class="text-xs text-slate-500 mt-0.5">9,596 ha of strategic trade hubs</div>
+                </div>
+              </a>
+              <a href="#solutions" onclick="openServiceModal('market')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slatebg transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-cobalt-600/10 text-cobalt-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-earth-asia"></i></div>
+                <div>
+                  <div class="font-bold text-sm text-navy-900">Market Access</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Cross-border trade &amp; distribution</div>
+                </div>
+              </a>
+              <a href="#solutions" onclick="openServiceModal('marine')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slatebg transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-cobalt-600/10 text-cobalt-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-ship"></i></div>
+                <div>
+                  <div class="font-bold text-sm text-navy-900">Marine Services</div>
+                  <div class="text-xs text-slate-500 mt-0.5">500+ active fleet vessels globally</div>
+                </div>
+              </a>
+              <a href="#solutions" onclick="openServiceModal('ports')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slatebg transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-cobalt-600/10 text-cobalt-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-anchor"></i></div>
+                <div>
+                  <div class="font-bold text-sm text-navy-900">Ports &amp; Terminals</div>
+                  <div class="text-xs text-slate-500 mt-0.5">60+ interconnected maritime gateways</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="#digital" class="hover:text-white transition-colors">Digital Solutions</a>
+          <a href="#impact" class="hover:text-white transition-colors">Global Network</a>
+          <a href="#sustainability" class="hover:text-white transition-colors">Sustainability</a>
+          <a href="#insights" class="hover:text-white transition-colors">Insights</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden lg:flex items-center space-x-3">
+          <button onclick="openTrackModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white border border-white/20 hover:bg-white/10 transition-all flex items-center gap-2">
+            <i class="fa-solid fa-location-crosshairs text-accent-cyan"></i>
+            Track Shipment
+          </button>
+          <button onclick="openQuoteModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-cobalt-600 hover:bg-cobalt-700 shadow-lg shadow-cobalt-600/30 transition-all flex items-center gap-2">
+            Get a Quote
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors" aria-label="Open menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-navy-900 border-t border-white/10 px-6 py-6 space-y-4">
+      <a href="#solutions" class="block text-base font-medium text-slate-200 hover:text-white py-2">What We Do</a>
+      <a href="#digital" class="block text-base font-medium text-slate-200 hover:text-white py-2">Digital Solutions</a>
+      <a href="#impact" class="block text-base font-medium text-slate-200 hover:text-white py-2">Global Network</a>
+      <a href="#sustainability" class="block text-base font-medium text-slate-200 hover:text-white py-2">Sustainability</a>
+      <a href="#insights" class="block text-base font-medium text-slate-200 hover:text-white py-2">Insights</a>
+      <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+        <button onclick="openTrackModal(); toggleMobileMenu();" class="w-full py-3 rounded-xl text-sm font-semibold text-white border border-white/25 hover:bg-white/10">
+          <i class="fa-solid fa-location-crosshairs text-accent-cyan mr-2"></i> Track Shipment
+        </button>
+        <button onclick="openQuoteModal(); toggleMobileMenu();" class="w-full py-3 rounded-xl text-sm font-semibold text-white bg-cobalt-600 hover:bg-cobalt-700">
+          Get a Quote <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-navy-950">
+    
+    <!-- Looping Video Background with High-Res Ken Burns Container Port Fallback -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2070&q=85"
+        alt="Global Container Port Aerial View"
+        class="w-full h-full object-cover animate-ken-burns opacity-60"
+        onerror="this.src='https://placehold.co/1920x1080/0B1221/FFFFFF?text=Avika+International+Logistics'"
+      />
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        poster="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=2070&q=85"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-lighten"
+      >
+        <source src="https://videos.pexels.com/video-files/3840442/3840442-uhd_2560_1440_25fps.mp4" type="video/mp4" />
+      </video>
+      <!-- Razor-sharp enterprise gradient overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/80 to-navy-900/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/60"></div>
+    </div>
+
+    <!-- Hero Main Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 lg:pt-28 pb-12 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent-cyan live-dot"></span>
+          <span class="text-xs font-bold tracking-[0.18em] text-accent-cyan uppercase">End-to-End Supply Chain Solutions</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-white text-4xl sm:text-6xl lg:text-[68px] leading-[1.03] tracking-tight mb-6">
+          EVOLVING<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-accent-cyan">GLOBAL TRADE</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10 font-light">
+          Future-ready shipping, freight forwarding, and integrated supply chain solutions connecting sectors, economies, and borders worldwide.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#solutions" class="px-7 py-4 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm sm:text-base shadow-xl shadow-cobalt-600/30 transition-all flex items-center gap-2.5 group">
+            Explore What We Do
+            <i class="fa-solid fa-arrow-down group-hover:translate-y-0.5 transition-transform"></i>
+          </a>
+          <button onclick="openTrackModal()" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2.5">
+            <i class="fa-solid fa-ship text-accent-cyan"></i>
+            Track a Shipment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Glassmorphic Quick Action Bar -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-8 lg:pb-12">
+      <div class="glass-dark rounded-2xl p-4 sm:p-5 shadow-2xl">
+        <!-- Quick Bar Tabs -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3 mb-4">
+          <button onclick="switchHeroTab('track')" id="heroTab-track" class="hero-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cobalt-600 text-white transition-all flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass"></i> Track Container / B/L
+          </button>
+          <button onclick="switchHeroTab('quote')" id="heroTab-quote" class="hero-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+            <i class="fa-solid fa-calculator"></i> Request Quote
+          </button>
+          <button onclick="switchHeroTab('schedule')" id="heroTab-schedule" class="hero-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+            <i class="fa-solid fa-calendar-days"></i> Vessel Schedule
+          </button>
+        </div>
+
+        <!-- Tab Content: Track -->
+        <form id="heroForm-track" onsubmit="handleHeroTrack(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-9 relative">
+            <i class="fa-solid fa-box absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input
+              id="heroTrackInput"
+              type="text"
+              placeholder="Enter Container ID, B/L or Booking No. (Try: AVK-984210 or AVK-772104)"
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-navy-950/70 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-accent-cyan transition-colors"
+              required
+            />
+          </div>
+          <div class="md:col-span-3">
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-accent-cyan hover:bg-cyan-400 text-navy-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              Track Live <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Tab Content: Quote -->
+        <div id="heroForm-quote" class="hidden grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-4">
+            <input type="text" id="hqOrigin" placeholder="Origin Port / City (e.g., Cochin, IN)" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/70 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-accent-cyan" />
+          </div>
+          <div class="md:col-span-4">
+            <input type="text" id="hqDest" placeholder="Destination Port (e.g., Rotterdam, NL)" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/70 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-accent-cyan" />
+          </div>
+          <div class="md:col-span-4">
+            <button onclick="openQuoteModalPrefill()" class="w-full py-3.5 px-6 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm transition-colors">
+              Get Instant Freight Quote →
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Content: Schedule -->
+        <div id="heroForm-schedule" class="hidden grid-cols-1 md:grid-cols-12 gap-3 items-center text-sm">
+          <div class="md:col-span-9 flex flex-wrap items-center gap-4 text-slate-200 px-2">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle text-[8px] text-accent-emerald"></i> <strong>MV Avika Horizon</strong>: Jebel Ali → Singapore (ETD: Dec 21)</span>
+            <span class="hidden sm:inline text-slate-600">|</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle text-[8px] text-accent-cyan"></i> <strong>MV Meridian Star</strong>: Mundra → Rotterdam (ETD: Dec 23)</span>
+          </div>
+          <div class="md:col-span-3">
+            <button onclick="openQuoteModal()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors">
+              Book Space →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IMPACT & SCALE BANNER ================= -->
+  <section id="impact" class="py-20 lg:py-28 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-16 reveal">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-cobalt-600 mb-3 block">Why Avika International?</span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-navy-900 tracking-tight leading-tight">
+            ANYTHING. ANYWHERE.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            No matter your size or sector, we help you scale your trade through our global end-to-end infrastructure. From local entrepreneurs to global enterprises, we connect you to the markets, resources, and opportunities that matter most.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Counter Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 reveal">
+        <div class="p-6 rounded-2xl bg-slatebg border border-slate-200/70 hover:border-cobalt-600/40 transition-colors">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-2">
+            <span class="counter" data-target="10" data-suffix="%">0%</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 leading-snug">Global Trade Volume Supported Daily</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slatebg border border-slate-200/70 hover:border-cobalt-600/40 transition-colors">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-2">
+            <span class="counter" data-target="295" data-suffix="+">0+</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 leading-snug">Global Logistics Offices</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slatebg border border-slate-200/70 hover:border-cobalt-600/40 transition-colors">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-2">
+            <span class="counter" data-target="60" data-suffix="+">0+</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 leading-snug">Ports &amp; Terminals Network</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slatebg border border-slate-200/70 hover:border-cobalt-600/40 transition-colors">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-2">
+            <span class="counter" data-target="500" data-suffix="+">0+</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 leading-snug">Active Fleet Vessels</div>
+        </div>
+
+        <div class="col-span-2 md:col-span-1 p-6 rounded-2xl bg-navy-900 text-white shadow-xl">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-accent-cyan mb-2">
+            <span class="counter" data-target="9596" data-suffix=" ha">0 ha</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-300 leading-snug">Integrated Economic Zones</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CORE SOLUTIONS GRID ================= -->
+  <section id="solutions" class="py-20 lg:py-28 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-cobalt-600 mb-3 block">A Single Platform For Trade</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-900 tracking-tight">
+            One Partner. Every Solution.
+          </h2>
+        </div>
+        <p class="text-slate-600 max-w-md mt-4 md:mt-0 text-sm sm:text-base">
+          Discover integrated shipping, terminal, and supply chain services engineered for speed, resilience, and total visibility.
+        </p>
+      </div>
+
+      <!-- 6 Core Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal">
+        
+        <!-- 1. Contract Logistics -->
+        <article onclick="openServiceModal('contract')" class="service-card group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" alt="Contract Logistics Automated Warehouse" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0F1B33/FFFFFF?text=Contract+Logistics'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+            <div class="w-11 h-11 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg absolute bottom-4 left-4">
+              <i class="fa-solid fa-warehouse"></i>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 group-hover:text-cobalt-600 transition-colors">Contract Logistics</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+              Combining industry expertise with sustainable practices to optimize operations, reduce costs, and give you flexibility to grow with confidence.
+            </p>
+            <div class="flex items-center text-sm font-bold text-cobalt-600 gap-2 group-hover:gap-3 transition-all">
+              Explore Service <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Freight Forwarding -->
+        <article onclick="openServiceModal('freight')" class="service-card group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80" alt="Freight Forwarding Ocean & Air" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0F1B33/FFFFFF?text=Freight+Forwarding'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+            <div class="w-11 h-11 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg absolute bottom-4 left-4">
+              <i class="fa-solid fa-plane-departure"></i>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 group-hover:text-cobalt-600 transition-colors">Freight Forwarding</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+              Seamless ocean, air, and road freight forwarding built on a powerful foundation of ports, terminals, and marine infrastructure across 295+ offices.
+            </p>
+            <div class="flex items-center text-sm font-bold text-cobalt-600 gap-2 group-hover:gap-3 transition-all">
+              Explore Service <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Economic Zones -->
+        <article onclick="openServiceModal('zones')" class="service-card group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=900&q=80" alt="Economic Zones Logistics Park" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0F1B33/FFFFFF?text=Economic+Zones'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+            <div class="w-11 h-11 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg absolute bottom-4 left-4">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 group-hover:text-cobalt-600 transition-colors">Economic Zones</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+              Strategic trade hubs offering tax incentives, efficient multimodal transportation, and direct access to global supply chains.
+            </p>
+            <div class="flex items-center text-sm font-bold text-cobalt-600 gap-2 group-hover:gap-3 transition-all">
+              Explore Service <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Market Access -->
+        <article onclick="openServiceModal('market')" class="service-card group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80" alt="Market Access Global Trade" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0F1B33/FFFFFF?text=Market+Access'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+            <div class="w-11 h-11 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg absolute bottom-4 left-4">
+              <i class="fa-solid fa-earth-asia"></i>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 group-hover:text-cobalt-600 transition-colors">Market Access</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+              Local insight, global network, and advanced technology to unlock fast-growing markets and manage cross-border risk.
+            </p>
+            <div class="flex items-center text-sm font-bold text-cobalt-600 gap-2 group-hover:gap-3 transition-all">
+              Explore Service <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Marine Services -->
+        <article onclick="openServiceModal('marine')" class="service-card group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=900&q=80" alt="Marine Services Container Ship" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0F1B33/FFFFFF?text=Marine+Services'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+            <div class="w-11 h-11 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg absolute bottom-4 left-4">
+              <i class="fa-solid fa-ship"></i>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 group-hover:text-cobalt-600 transition-colors">Marine Services</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+              Over 500 vessels moving raw materials, containerized cargo, and vehicles with fast, reliable ocean transport worldwide.
+            </p>
+            <div class="flex items-center text-sm font-bold text-cobalt-600 gap-2 group-hover:gap-3 transition-all">
+              Explore Service <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Ports & Terminals -->
+        <article onclick="openServiceModal('ports')" class="service-card group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Ports and Terminals Cranes" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0F1B33/FFFFFF?text=Ports+and+Terminals'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+            <div class="w-11 h-11 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg absolute bottom-4 left-4">
+              <i class="fa-solid fa-anchor"></i>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5 group-hover:text-cobalt-600 transition-colors">Ports &amp; Terminals</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+              Integrated infrastructure connecting key global trade routes, enabling your cargo to move at scale with high efficiency.
+            </p>
+            <div class="flex items-center text-sm font-bold text-cobalt-600 gap-2 group-hover:gap-3 transition-all">
+              Explore Service <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DIGITAL LOGISTICS ECOSYSTEM ================= -->
+  <section id="digital" class="py-20 lg:py-28 bg-navy-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 world-dots-bg opacity-30 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="max-w-3xl mb-14 reveal">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-accent-cyan mb-3 block">Digital Trade Suite</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight mb-4">
+          DRIVING YOUR SUPPLY CHAIN DIGITALISATION
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Real-time telemetry, automated documentation, and AI-powered customs clearance unified in one intelligent trade operating system.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+        <!-- Left: Interactive Platform Tabs -->
+        <div class="lg:col-span-5 space-y-3">
+          <button onclick="selectDigitalPlatform('flow')" id="digTab-flow" class="dig-tab w-full text-left p-5 rounded-2xl border border-accent-cyan/60 bg-navy-800/90 transition-all">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-lg text-white">Avika Flow</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent-cyan/20 text-accent-cyan">Visibility</span>
+            </div>
+            <p class="text-sm text-slate-300">End-to-end real-time container tracking, predictive ETA alerts, and temperature telemetry.</p>
+          </button>
+
+          <button onclick="selectDigitalPlatform('runner')" id="digTab-runner" class="dig-tab w-full text-left p-5 rounded-2xl border border-white/10 bg-navy-800/40 hover:bg-navy-800/70 transition-all">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-lg text-white">Avika Runner</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cobalt-600/30 text-blue-300">Forwarding</span>
+            </div>
+            <p class="text-sm text-slate-400">Automated ocean &amp; air booking, instant rate comparisons, and digital Bill of Lading workflows.</p>
+          </button>
+
+          <button onclick="selectDigitalPlatform('customs')" id="digTab-customs" class="dig-tab w-full text-left p-5 rounded-2xl border border-white/10 bg-navy-800/40 hover:bg-navy-800/70 transition-all">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-lg text-white">Avika Customs</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent-emerald/20 text-accent-emerald">Clearance</span>
+            </div>
+            <p class="text-sm text-slate-400">Instant digital customs declarations, automated HS code validation, and duty optimization.</p>
+          </button>
+
+          <button onclick="selectDigitalPlatform('pcs')" id="digTab-pcs" class="dig-tab w-full text-left p-5 rounded-2xl border border-white/10 bg-navy-800/40 hover:bg-navy-800/70 transition-all">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-lg text-white">Avika PCS</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300">Port System</span>
+            </div>
+            <p class="text-sm text-slate-400">Unified Port Community System syncing carriers, terminal operators, and hauliers seamlessly.</p>
+          </button>
+        </div>
+
+        <!-- Right: Dynamic Dashboard Mockup Panel -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-navy-950 border border-white/15 shadow-2xl overflow-hidden">
+            <!-- Top Window Bar -->
+            <div class="px-5 py-3.5 bg-navy-800/80 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span id="dashTitle" class="ml-3 text-xs font-mono text-slate-300">avika-flow.telemetry // LIVE</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent-emerald">
+                <span class="w-2 h-2 rounded-full bg-accent-emerald live-dot"></span> Connected
+              </span>
+            </div>
+
+            <!-- Dynamic Body Content -->
+            <div id="dashContent" class="p-6 sm:p-8 space-y-6">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SUSTAINABILITY & IMPACT ================= -->
+  <section id="sustainability" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-accent-emerald mb-3 block">Beyond Business</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-900 tracking-tight">
+            Sustainability &amp; Impact
+          </h2>
+        </div>
+        <p class="text-slate-600 max-w-md mt-4 md:mt-0 text-sm sm:text-base">
+          Building resilient, low-carbon global supply chains while uplifting the communities we serve across six continents.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        <!-- Card 1 -->
+        <div class="group rounded-2xl overflow-hidden bg-navy-900 relative h-[420px] flex flex-col justify-end p-7 cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80" alt="Avika Foundation Community" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/600x800/0B1221/FFFFFF?text=Avika+Foundation'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent"></div>
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-accent-cyan mb-3">Community</span>
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Avika Foundation</h3>
+            <p class="text-slate-200 text-sm leading-relaxed">Investing in education, community health, and opportunity across global trade corridors.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group rounded-2xl overflow-hidden bg-navy-900 relative h-[420px] flex flex-col justify-end p-7 cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=80" alt="Climate Journey Net Zero" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/600x800/0B1221/FFFFFF?text=Climate+Journey'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent"></div>
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-accent-emerald/25 backdrop-blur-md text-xs font-semibold text-emerald-300 mb-3">Net-Zero 2050</span>
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Our Climate Journey</h3>
+            <p class="text-slate-200 text-sm leading-relaxed">Committed to decarbonizing global logistics and achieving net-zero carbon emissions.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group rounded-2xl overflow-hidden bg-navy-900 relative h-[420px] flex flex-col justify-end p-7 cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Empowering People" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/600x800/0B1221/FFFFFF?text=Empowering+People'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent"></div>
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-cobalt-600/40 backdrop-blur-md text-xs font-semibold text-blue-200 mb-3">Culture</span>
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Empowering People</h3>
+            <p class="text-slate-200 text-sm leading-relaxed">Championing safety, diversity, and well-being across our global workforce.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GLOBAL TRADE INSIGHTS ================= -->
+  <section id="insights" class="py-20 lg:py-24 bg-slatebg border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 reveal">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-cobalt-600 mb-3 block">Intelligence &amp; Analysis</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight">Global Trade Insights</h2>
+        </div>
+        <a href="#insights" class="text-sm font-bold text-cobalt-600 hover:text-cobalt-700 mt-3 sm:mt-0">View all reports →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=800&q=80" alt="Global Logistics Outlook" class="h-48 w-full object-cover" onerror="this.src='https://placehold.co/800x480/0F1B33/FFFFFF?text=Trade+Report'" />
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+              <span class="font-semibold text-cobalt-600">Market Report</span>
+              <span>•</span>
+              <span>Dec 14, 2026</span>
+              <span>•</span>
+              <span>5 min read</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2 leading-snug">Navigating Red Sea &amp; Indo-Pacific Freight Corridors in 2027</h3>
+            <p class="text-sm text-slate-600 flex-grow">How diversified port infrastructure and digital routing cut lead times by up to 22%.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <img src="https://images.unsplash.com/photo-1586528116493-a029325540fa?auto=format&fit=crop&w=800&q=80" alt="Automated Warehousing" class="h-48 w-full object-cover" onerror="this.src='https://placehold.co/800x480/0F1B33/FFFFFF?text=Automation'" />
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+              <span class="font-semibold text-accent-emerald">Digitalisation</span>
+              <span>•</span>
+              <span>Dec 08, 2026</span>
+              <span>•</span>
+              <span>4 min read</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2 leading-snug">Zero-Touch Customs: Reducing Clearance Delays Across 60+ Ports</h3>
+            <p class="text-sm text-slate-600 flex-grow">A closer look at how Avika Customs automates tariff classification at scale.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <img src="https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=800&q=80" alt="Green Shipping" class="h-48 w-full object-cover" onerror="this.src='https://placehold.co/800x480/0F1B33/FFFFFF?text=Sustainability'" />
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+              <span class="font-semibold text-cobalt-600">Sustainability</span>
+              <span>•</span>
+              <span>Nov 29, 2026</span>
+              <span>•</span>
+              <span>6 min read</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2 leading-snug">Electrifying Terminal Operations: Our 2026 Emissions Milestone</h3>
+            <p class="text-sm text-slate-600 flex-grow">Progress update on green methanol vessels and solar-powered logistics parks.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXECUTIVE CTA BANNER ================= -->
+  <section class="py-20 bg-gradient-to-br from-navy-950 via-navy-900 to-cobalt-800 relative overflow-hidden">
+    <div class="absolute inset-0 world-dots-bg opacity-35 pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10 reveal">
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-5">
+        Ready to streamline your global supply chain?
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-9">
+        Connect with our trade specialists to design a faster, greener, and more resilient logistics architecture tailored to your business.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="openQuoteModal()" class="px-8 py-4 rounded-xl bg-accent-cyan hover:bg-cyan-400 text-navy-950 font-bold text-sm sm:text-base shadow-xl transition-all">
+          Talk to a Trade Expert
+        </button>
+        <button onclick="openTrackModal()" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base transition-all">
+          Track Existing Cargo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CORPORATE FOOTER ================= -->
+  <footer id="footer" class="bg-navy-950 text-slate-400 pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cobalt-600 to-accent-cyan flex items-center justify-center">
+              <i class="fa-solid fa-anchor text-white text-sm"></i>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-white text-lg leading-none">AVIKA</div>
+              <div class="text-[9px] font-semibold tracking-[0.22em] text-accent-cyan uppercase mt-0.5">INTERNATIONAL</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-6 max-w-sm">
+            Future-ready shipping, freight forwarding, and end-to-end supply chain solutions connecting sectors and borders worldwide.
+          </p>
+          <!-- Newsletter -->
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2 max-w-sm">
+            <input type="email" required placeholder="Your work email" class="flex-1 px-4 py-2.5 rounded-xl bg-navy-900 border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-accent-cyan" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold transition-colors">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!-- Links Columns -->
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-bold text-sm mb-4">Solutions</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#solutions" onclick="openServiceModal('contract')" class="hover:text-white transition-colors">Contract Logistics</a></li>
+            <li><a href="#solutions" onclick="openServiceModal('freight')" class="hover:text-white transition-colors">Freight Forwarding</a></li>
+            <li><a href="#solutions" onclick="openServiceModal('zones')" class="hover:text-white transition-colors">Economic Zones</a></li>
+            <li><a href="#solutions" onclick="openServiceModal('market')" class="hover:text-white transition-colors">Market Access</a></li>
+            <li><a href="#solutions" onclick="openServiceModal('marine')" class="hover:text-white transition-colors">Marine Services</a></li>
+            <li><a href="#solutions" onclick="openServiceModal('ports')" class="hover:text-white transition-colors">Ports &amp; Terminals</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-bold text-sm mb-4">Digital Suite</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#digital" onclick="selectDigitalPlatform('flow')" class="hover:text-white transition-colors">Avika Flow</a></li>
+            <li><a href="#digital" onclick="selectDigitalPlatform('runner')" class="hover:text-white transition-colors">Avika Runner</a></li>
+            <li><a href="#digital" onclick="selectDigitalPlatform('customs')" class="hover:text-white transition-colors">Avika Customs</a></li>
+            <li><a href="#digital" onclick="selectDigitalPlatform('pcs')" class="hover:text-white transition-colors">Avika PCS</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-bold text-sm mb-4">Company</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#impact" class="hover:text-white transition-colors">Global Network</a></li>
+            <li><a href="#sustainability" class="hover:text-white transition-colors">Sustainability</a></li>
+            <li><a href="#insights" class="hover:text-white transition-colors">Trade Insights</a></li>
+            <li><a href="#footer" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#footer" class="hover:text-white transition-colors">Investor Relations</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-bold text-sm mb-4">Regional Hubs</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>Dubai, UAE (HQ)</li>
+            <li>Singapore</li>
+            <li>Rotterdam, NL</li>
+            <li>Mumbai &amp; Cochin, IN</li>
+            <li>Houston, USA</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>&copy; 2026 Avika International. All rights reserved.</div>
+        <div class="flex items-center space-x-5">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Trade</a>
+          <a href="#" class="hover:text-white transition-colors">Cookie Settings</a>
+          <div class="flex items-center space-x-3 pl-3 border-l border-white/10 text-slate-400">
+            <a href="#" aria-label="LinkedIn" class="hover:text-accent-cyan"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="X" class="hover:text-accent-cyan"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube" class="hover:text-accent-cyan"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL 1: LIVE SHIPMENT TRACKER ================= -->
+  <div id="trackModal" class="modal-backdrop fixed inset-0 z-[100] bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-location-crosshairs text-accent-cyan"></i>
+          <h3 class="font-display font-bold text-lg">Live Shipment Tracker</h3>
+        </div>
+        <button onclick="closeModal('trackModal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6">
+        <form onsubmit="runTrackerLookup(event)" class="flex gap-2 mb-4">
+          <input id="modalTrackInput" type="text" placeholder="Enter Container or B/L (e.g., AVK-984210)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt-600" required />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm transition-colors">Track</button>
+        </form>
+        <div class="text-xs text-slate-500 mb-6 flex flex-wrap gap-2">
+          <span>Try sample IDs:</span>
+          <button onclick="loadSampleTrack('AVK-984210')" class="font-mono font-semibold text-cobalt-600 bg-cobalt-600/10 px-2 py-0.5 rounded hover:bg-cobalt-600/20">AVK-984210</button>
+          <button onclick="loadSampleTrack('AVK-772104')" class="font-mono font-semibold text-cobalt-600 bg-cobalt-600/10 px-2 py-0.5 rounded hover:bg-cobalt-600/20">AVK-772104</button>
+        </div>
+
+        <div id="trackResultArea">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: REQUEST A QUOTE ================= -->
+  <div id="quoteModal" class="modal-backdrop fixed inset-0 z-[100] bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-file-invoice-dollar text-accent-cyan"></i>
+          <h3 class="font-display font-bold text-lg">Request a Freight Quote</h3>
+        </div>
+        <button onclick="closeModal('quoteModal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div id="quoteFormContainer" class="p-6">
+        <form onsubmit="submitQuote(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Origin Port / City</label>
+              <input id="qOrigin" type="text" required placeholder="e.g., Cochin, India" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Destination Port / City</label>
+              <input id="qDest" type="text" required placeholder="e.g., Rotterdam, NL" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt-600" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cargo Mode</label>
+              <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt-600 bg-white">
+                <option>Ocean Freight (FCL)</option>
+                <option>Ocean Freight (LCL)</option>
+                <option>Air Freight Express</option>
+                <option>Multimodal / Contract Logistics</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Estimated Weight (MT)</label>
+              <input type="number" step="0.1" min="0.1" required placeholder="e.g., 24.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
+            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cobalt-600" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm shadow-lg transition-all">
+            Submit Quote Request →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: SERVICE DETAIL ================= -->
+  <div id="serviceModal" class="modal-backdrop fixed inset-0 z-[100] bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden">
+      <div class="relative h-48 bg-navy-900">
+        <img id="srvModalImg" src="" alt="" class="w-full h-full object-cover opacity-80" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/40 to-transparent"></div>
+        <button onclick="closeModal('serviceModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-navy-950/60 text-white hover:bg-navy-950 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <div class="absolute bottom-4 left-6">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-accent-cyan">Avika Core Service</span>
+          <h3 id="srvModalTitle" class="font-display font-extrabold text-2xl text-white"></h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p id="srvModalDesc" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+        <ul id="srvModalBullets" class="space-y-2.5 mb-6 text-sm text-navy-900"></ul>
+        <div class="flex gap-3">
+          <button onclick="closeModal('serviceModal'); openQuoteModal();" class="flex-1 py-3 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm transition-colors">
+            Request Consultation
+          </button>
+          <button onclick="closeModal('serviceModal')" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slatebg transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[120] hidden bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-accent-cyan/40 flex items-center gap-3 text-sm font-medium">
+    <i class="fa-solid fa-circle-check text-accent-emerald text-lg"></i>
+    <span id="toastMsg">Subscribed successfully!</span>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function toggleMobileMenu() {
+      mobileDrawer.classList.toggle('hidden');
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Hero Quick Bar Tabs
+    function switchHeroTab(tab) {
+      document.querySelectorAll('.hero-tab').forEach(btn => {
+        btn.classList.remove('bg-cobalt-600', 'text-white');
+        btn.classList.add('text-slate-300', 'hover:bg-white/10');
+      });
+      const activeBtn = document.getElementById(`heroTab-${tab}`);
+      activeBtn.classList.add('bg-cobalt-600', 'text-white');
+      activeBtn.classList.remove('text-slate-300', 'hover:bg-white/10');
+
+      ['track', 'quote', 'schedule'].forEach(t => {
+        const el = document.getElementById(`heroForm-${t}`);
+        if (t === tab) {
+          el.classList.remove('hidden');
+          el.classList.add('grid');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('grid');
+        }
+      });
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function openTrackModal() {
+      openModal('trackModal');
+    }
+    function openQuoteModal() {
+      openModal('quoteModal');
+    }
+    function openQuoteModalPrefill() {
+      const origin = document.getElementById('hqOrigin').value;
+      const dest = document.getElementById('hqDest').value;
+      if (origin) document.getElementById('qOrigin').value = origin;
+      if (dest) document.getElementById('qDest').value = dest;
+      openQuoteModal();
+    }
+
+    // Close modal on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    // Shipment Tracking Data
+    const trackingDB = {
+      'AVK-984210': {
+        vessel: 'MV Avika Horizon',
+        route: 'Cochin (IN) → Rotterdam (NL)',
+        status: 'In Transit at Sea',
+        eta: 'Dec 28, 2026 • 09:00 CET',
+        container: '40ft High Cube Reefer',
+        steps: [
+          { title: 'Origin Port Gate-In', loc: 'Vallarpadam Terminal, Cochin', date: 'Dec 12, 2026', done: true },
+          { title: 'Export Customs Cleared', loc: 'Avika Customs Digital', date: 'Dec 13, 2026', done: true },
+          { title: 'In Transit at Sea', loc: 'Red Sea Corridor (18.4 kn)', date: 'Current Position', done: true, active: true },
+          { title: 'Destination Terminal Arrival', loc: 'Rotterdam World Gateway', date: 'ETA Dec 28, 2026', done: false }
+        ]
+      },
+      'AVK-772104': {
+        vessel: 'MV Meridian Star',
+        route: 'Jebel Ali (AE) → Singapore (SG)',
+        status: 'Customs Cleared',
+        eta: 'Dec 22, 2026 • 14:30 SGT',
+        container: '20ft Dry Standard',
+        steps: [
+          { title: 'Origin Port Gate-In', loc: 'Jebel Ali Port, Dubai', date: 'Dec 15, 2026', done: true },
+          { title: 'Export Customs Cleared', loc: 'Automated Filing #AE-449', date: 'Dec 16, 2026', done: true, active: true },
+          { title: 'In Transit at Sea', loc: 'Arabian Sea', date: 'Scheduled Dec 18', done: false },
+          { title: 'Destination Terminal Arrival', loc: 'PSA Tuas Terminal, Singapore', date: 'ETA Dec 22, 2026', done: false }
+        ]
+      }
+    };
+
+    function renderTrackingResult(id) {
+      const key = id.trim().toUpperCase();
+      const data = trackingDB[key] || {
+        vessel: 'MV Avika Voyager',
+        route: 'Mumbai (IN) → Hamburg (DE)',
+        status: 'In Transit at Sea',
+        eta: 'Jan 04, 2027 • 11:15 CET',
+        container: '40ft Dry Standard',
+        steps: [
+          { title: 'Origin Port Gate-In', loc: 'Nhava Sheva, Mumbai', date: 'Dec 14, 2026', done: true },
+          { title: 'Export Customs Cleared', loc: 'Avika Customs', date: 'Dec 15, 2026', done: true },
+          { title: 'In Transit at Sea', loc: 'Mediterranean Approach', date: 'Live Telemetry', done: true, active: true },
+          { title: 'Destination Terminal Arrival', loc: 'Hamburg Container Terminal', date: 'ETA Jan 04, 2027', done: false }
+        ]
+      };
+
+      const html = `
+        <div class="p-4 rounded-xl bg-slatebg border border-slate-200 mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono text-slate-500">${key} • ${data.container}</div>
+            <div class="font-display font-bold text-navy-900 text-base mt-0.5">${data.route}</div>
+            <div class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-ship text-cobalt-600 mr-1"></i> ${data.vessel}</div>
+          </div>
+          <div class="text-right">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-emerald/15 text-accent-emerald text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald live-dot"></span> ${data.status}
+            </span>
+            <div class="text-xs text-slate-500 mt-1.5">${data.eta}</div>
+          </div>
+        </div>
+        <div class="space-y-4 pl-2 border-l-2 border-slate-200 ml-2">
+          ${data.steps.map(step => `
+            <div class="relative pl-6">
+              <span class="w-3.5 h-3.5 rounded-full absolute -left-[8px] top-1 border-2 border-white ${step.active ? 'bg-accent-cyan ring-4 ring-accent-cyan/25' : step.done ? 'bg-cobalt-600' : 'bg-slate-300'}"></span>
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-bold ${step.done ? 'text-navy-900' : 'text-slate-400'}">${step.title}</div>
+                <div class="text-xs text-slate-500">${step.date}</div>
+              </div>
+              <div class="text-xs text-slate-500">${step.loc}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('trackResultArea').innerHTML = html;
+    }
+
+    function handleHeroTrack(e) {
+      e.preventDefault();
+      const val = document.getElementById('heroTrackInput').value;
+      document.getElementById('modalTrackInput').value = val;
+      openTrackModal();
+      renderTrackingResult(val);
+    }
+
+    function runTrackerLookup(e) {
+      e.preventDefault();
+      renderTrackingResult(document.getElementById('modalTrackInput').value);
+    }
+
+    function loadSampleTrack(id) {
+      document.getElementById('modalTrackInput').value = id;
+      renderTrackingResult(id);
+    }
+
+    // Quote Submission
+    function submitQuote(e) {
+      e.preventDefault();
+      document.getElementById('quoteFormContainer').innerHTML = `
+        <div class="text-center py-8">
+          <div class="w-16 h-16 rounded-full bg-accent-emerald/15 text-accent-emerald flex items-center justify-center mx-auto mb-4 text-3xl">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h4 class="font-display font-bold text-2xl text-navy-900 mb-2">Quote Request Received</h4>
+          <p class="text-sm text-slate-600 max-w-sm mx-auto mb-6">
+            Reference <strong>#AVK-Q-${Math.floor(10000 + Math.random()*90000)}</strong>. Our global pricing desk will respond with tailored routing options within 2 business hours.
+          </p>
+          <button onclick="closeModal('quoteModal')" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white font-semibold text-sm">Done</button>
+        </div>
+      `;
+    }
+
+    // Service Detail Data
+    const serviceData = {
+      contract: {
+        title: 'Contract Logistics',
+        img: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80',
+        desc: 'We design, operate, and continuously optimize smart warehousing, fulfillment, and value-added distribution networks tailored to high-growth industries.',
+        bullets: ['AI-driven inventory & warehouse automation', 'Cold-chain & temperature-controlled storage', 'Omnichannel B2B & e-commerce fulfillment']
+      },
+      freight: {
+        title: 'Freight Forwarding',
+        img: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80',
+        desc: 'Seamless ocean, air, and overland freight forwarding built on our global asset footprint across 295+ logistics offices worldwide.',
+        bullets: ['FCL / LCL Ocean & Express Air Charters', 'Door-to-door multimodal project cargo', 'Real-time milestone tracking via Avika Flow']
+      },
+      zones: {
+        title: 'Economic Zones',
+        img: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=900&q=80',
+        desc: 'Strategic free zones and industrial trade parks spanning 9,596 hectares with tax incentives and direct quay-side connectivity.',
+        bullets: ['100% foreign ownership & duty exemptions', 'Plug-and-play manufacturing & logistics plots', 'Single-window regulatory & customs clearance']
+      },
+      market: {
+        title: 'Market Access',
+        img: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+        desc: 'Accelerate expansion into high-growth emerging markets with local regulatory expertise, last-mile distribution, and trade finance enablement.',
+        bullets: ['End-to-end commercial distribution in 40+ markets', 'Cross-border compliance & risk mitigation', 'Dedicated trade lane advisory teams']
+      },
+      marine: {
+        title: 'Marine Services',
+        img: 'https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=900&q=80',
+        desc: 'Over 500 specialized vessels providing agile feeder networks, Ro-Ro transport, offshore support, and dedicated bulk shipping.',
+        bullets: ['Direct feeder links to major global hubs', 'Roll-on/Roll-off (Ro-Ro) automotive logistics', 'Low-emission fuel transition fleet']
+      },
+      ports: {
+        title: 'Ports & Terminals',
+        img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+        desc: 'Automated deep-water container terminals engineered for ultra-large vessels, rapid turnaround times, and resilient multimodal rail-road links.',
+        bullets: ['60+ interconnected ports & inland terminals', 'Automated quay cranes & yard telemetry', '24/7 digital berth scheduling via Avika PCS']
+      }
+    };
+
+    function openServiceModal(key) {
+      const s = serviceData[key];
+      if (!s) return;
+      document.getElementById('srvModalImg').src = s.img;
+      document.getElementById('srvModalTitle').textContent = s.title;
+      document.getElementById('srvModalDesc').textContent = s.desc;
+      document.getElementById('srvModalBullets').innerHTML = s.bullets.map(b =>
+        `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-cobalt-600 mt-1"></i><span>${b}</span></li>`
+      ).join('');
+      openModal('serviceModal');
+    }
+
+    // Digital Ecosystem Interactive Dashboard Switcher
+    const digitalData = {
+      flow: {
+        title: 'avika-flow.telemetry // LIVE',
+        html: `
+          <div class="grid grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="text-xs text-slate-400">Active Containers</div>
+              <div class="font-display font-bold text-2xl text-white mt-1">1,428</div>
+              <div class="text-[11px] text-accent-emerald mt-1">↑ 98.4% On-Time</div>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="text-xs text-slate-400">Avg. Transit Variance</div>
+              <div class="font-display font-bold text-2xl text-accent-cyan mt-1">-1.2 hrs</div>
+              <div class="text-[11px] text-slate-400 mt-1">AI Route Adjusted</div>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="text-xs text-slate-400">Reefer Temp Health</div>
+              <div class="font-display font-bold text-2xl text-white mt-1">100%</div>
+              <div class="text-[11px] text-accent-emerald mt-1">Optimal (-18.2°C)</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-navy-900 border border-white/10">
+            <div class="flex justify-between text-xs mb-2">
+              <span class="text-white font-semibold">COCHIN (IN) → ROTTERDAM (NL)</span>
+              <span class="text-accent-cyan font-mono">68% Complete</span>
+            </div>
+            <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cobalt-600 to-accent-cyan rounded-full" style="width: 68%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400 mt-2">
+              <span>Departed Dec 12</span>
+              <span>Suez Transit</span>
+              <span>ETA Dec 28</span>
+            </div>
+          </div>
+        `
+      },
+      runner: {
+        title: 'avika-runner.booking // AUTOMATED',
+        html: `
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-white">Ocean FCL — 40' HC</div>
+                <div class="text-xs text-slate-400">Mundra → Felixstowe • Direct Service</div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-bold text-lg text-accent-cyan">$1,840</div>
+                <div class="text-[11px] text-accent-emerald">Instant Space Confirmed</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-white">Air Express Cargo</div>
+                <div class="text-xs text-slate-400">Dubai → Frankfurt • Next Flight Out</div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-bold text-lg text-white">$4.15/kg</div>
+                <div class="text-[11px] text-slate-400">Transit: 18 hrs</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-cobalt-600/20 border border-cobalt-600/40 text-xs text-blue-200 flex items-center gap-2">
+              <i class="fa-solid fa-bolt"></i> Digital e-Bill of Lading auto-generated upon booking confirmation.
+            </div>
+          </div>
+        `
+      },
+      customs: {
+        title: 'avika-customs.clearance // INSTANT',
+        html: `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-accent-emerald/20 text-accent-emerald flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                  <div class="text-sm font-bold text-white">HS Code AI Validation</div>
+                  <div class="text-xs text-slate-400">99.8% accuracy across 140+ jurisdictions</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-accent-emerald">CLEARED</span>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-accent-cyan/20 text-accent-cyan flex items-center justify-center"><i class="fa-solid fa-file-signature"></i></div>
+                <div>
+                  <div class="text-sm font-bold text-white">Pre-Arrival Filing #EU-9910</div>
+                  <div class="text-xs text-slate-400">Submitted 72 hrs prior to vessel berthing</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-accent-cyan">VERIFIED</span>
+            </div>
+          </div>
+        `
+      },
+      pcs: {
+        title: 'avika-pcs.port // SYNCHRONIZED',
+        html: `
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="text-xs text-slate-400">Active Berth Utilization</div>
+              <div class="font-display font-bold text-3xl text-white mt-1">84%</div>
+              <div class="w-full h-1.5 bg-navy-800 rounded-full mt-3"><div class="h-full bg-accent-emerald rounded-full" style="width:84%"></div></div>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-900 border border-white/10">
+              <div class="text-xs text-slate-400">Avg. Truck Turnaround</div>
+              <div class="font-display font-bold text-3xl text-accent-cyan mt-1">22 min</div>
+              <div class="text-[11px] text-accent-emerald mt-2">Digital Gate Appointment</div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function selectDigitalPlatform(key) {
+      document.querySelectorAll('.dig-tab').forEach(btn => {
+        btn.classList.remove('border-accent-cyan/60', 'bg-navy-800/90');
+        btn.classList.add('border-white/10', 'bg-navy-800/40');
+      });
+      const active = document.getElementById(`digTab-${key}`);
+      active.classList.add('border-accent-cyan/60', 'bg-navy-800/90');
+      active.classList.remove('border-white/10', 'bg-navy-800/40');
+
+      const d = digitalData[key];
+      document.getElementById('dashTitle').textContent = d.title;
+      document.getElementById('dashContent').innerHTML = d.html;
+    }
+
+    // Newsletter Toast
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = 'Thank you for subscribing to Avika Trade Insights.';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Scroll Reveal & KPI Count-Up Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Trigger counters inside visible section
+          entry.target.querySelectorAll('.counter').forEach(counter => {
+            if (counter.dataset.counted) return;
+            counter.dataset.counted = 'true';
+            const target = parseInt(counter.dataset.target, 10);
+            const suffix = counter.dataset.suffix || '';
+            const duration = 1600;
+            const start = performance.now();
+            function update(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const val = Math.floor(eased * target);
+              counter.textContent = val.toLocaleString() + suffix;
+              if (progress < 1) requestAnimationFrame(update);
+              else counter.textContent = target.toLocaleString() + suffix;
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectDigitalPlatform('flow');
+      renderTrackingResult('AVK-984210');
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
